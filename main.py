@@ -448,11 +448,14 @@ def main() -> int:
     parser.add_argument("--config", required=True)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--http-log-file")
+    parser.add_argument("--no-verify", action="store_true", help="Disable SSL certificate verification for SailPoint API calls.")
 
     args = parser.parse_args()
 
     try:
         config = load_config(args.config)
+        if args.no_verify:
+            config["verify_ssl"] = False
         validate_config(config)
         http_logger = configure_http_logger(args.http_log_file) if args.http_log_file else None
         client = SailPointClient(config, verbose=args.verbose, http_logger=http_logger)
