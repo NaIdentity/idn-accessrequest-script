@@ -19,6 +19,7 @@ class SailPointClient:
             "Content-Type": "application/json",
         }
         self.timeout = config["timeout"]
+        self.verify_ssl = False
         self.connection_logged = False
         self.verbose = verbose
         self.http_logger = http_logger
@@ -83,6 +84,7 @@ class SailPointClient:
             params=params,
             json=payload,
             timeout=self.timeout,
+            verify=self.verify_ssl,
         )
         self._log_http_exchange(method, response.url, headers, payload, response)
         response.raise_for_status()
